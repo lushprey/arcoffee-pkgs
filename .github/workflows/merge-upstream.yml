@@ -12,7 +12,8 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4.4.0
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           ref: master
           fetch-depth: 0
@@ -26,6 +27,6 @@ jobs:
       - name: Merge upstream
         run: |
           git remote add upstream https://github.com/omacom/omarchy-pkgs.git
-          git fetch upstream
-          git merge upstream -m "Merge upstream into master branch"
-          git push origin master
+          git fetch upstream master
+          git merge upstream/master --no-edit -m "Merge upstream into master branch"
+          git push origin HEAD:master
